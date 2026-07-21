@@ -1,0 +1,86 @@
+plugins {
+    id "com.gradleup.shadow" version "8.3.0"
+}
+
+architectury {
+    platformSetupLoomIde()
+    forge()
+}
+
+configurations {
+    common
+    shadowCommon
+    compileClasspath.extendsFrom common
+    developmentForge.extendsFrom common
+
+    minecraftLibraries {
+        resolutionStrategy.force "net.sf.jopt-simple:jopt-simple:5.0.4"
+    }
+
+    runtimeClasspath {
+        resolutionStrategy.force "net.sf.jopt-simple:jopt-simple:5.0.4"
+    }
+
+    forgeRuntimeLibrary {
+        resolutionStrategy.force "net.sf.jopt-simple:jopt-simple:5.0.4"
+    }
+}
+
+loom {
+    forge {
+        mixinConfig "rdpfix.mixins.json"
+    }
+
+    runs {
+        client {
+            vmArg "-Xms256m"
+            vmArg "-Xmx768m"
+            vmArg "-XX:ActiveProcessorCount=4"
+        }
+    }
+}
+
+dependencies {
+    forge "net.minecraftforge:forge:${rootProject.minecraft_version}-${rootProject.forge_version}"
+
+    common(project(path: ":common", configuration: "namedElements")) { transitive = false }
+    shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive = false }
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("META-INF/mods.toml") {
+        expand "version": project.version
+    }
+}
+
+shadowJar {
+    exclude "fabric.mod.json"
+    exclude "architectury.common.json"
+
+    configurations = [project.configurations.shadowCommon]
+    archiveClassifier.set("dev-shadow")
+}
+
+remapJar {
+    input.set shadowJar.archiveFile
+    dependsOn shadowJar
+    archiveClassifier.set(null)
+}
+
+jar {
+    archiveClassifier.set("dev")
+}
+
+sourcesJar {
+    def commonSources = project(":common").sourcesJar
+    dependsOn commonSources
+    from commonSources.archiveFile.map { zipTree(it) }
+}
+
+components.java {
+    withVariantsFromConfiguration(project.configurations.shadowRuntimeElements) {
+        skip()
+    }
+}

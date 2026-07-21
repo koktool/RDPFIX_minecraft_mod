@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL=""
+
+[[mods]]
+modId="rdpfix"
+version="${version}"
+displayName="RDP Fix"
+authors="Toolpr"
+description='''
+Fixes erratic mouse behavior when using Minecraft in a Remote Desktop Protocol (RDP) session.
+'''
+
+[[dependencies.rdpfix]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20,)"
+    ordering="NONE"
+    side="BOTH"

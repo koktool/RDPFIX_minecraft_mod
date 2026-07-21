@@ -1,0 +1,51 @@
+# gradle
+
+.gradle/
+build/
+**/build/
+out/
+classes/
+.architectury-transformer/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+**/run/
+
+# Local tools and temporary project files
+.trae/
+log/
+src_backup/
+build_*.log
+build_*.txt
+*.log
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

@@ -1,0 +1,11 @@
+architectury {
+    common("fabric", "forge")
+}
+
+loom {
+    // accessWidenerPath = file("src/main/resources/rdpfix.accesswidener")
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+}
